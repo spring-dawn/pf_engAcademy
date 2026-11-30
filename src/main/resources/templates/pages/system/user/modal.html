@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="modal(id, size, title)">
+<!-- modal 해체를 하려다 조각 파일이 계속 늘어날 거라면 차라리 modal 파일 1개를 복사해서 쓰는 게 낫다. 어차피 form 은 커스텀파일을 계속 써야 하니까. -->
+
+ <div class="modal fade" th:id="${id}" data-bs-backdrop="static" tabindex="-1" th:aria-labelledby="|${id}Label|" aria-hidden="true">
+        <!-- <div class="modal-dialog modal-dialog-scrollable"> -->
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered" th:classappend="|modal-${size}|">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" th:id="|${id}Label|" th:text="${title}">Modal title</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form action="" id="userForm">
+                        <div id="inputBox" class="flex-shrink-0">
+                            <!-- 사용자 신규등록 input 작성. id, pw, 이름, 닉네임, 연락처, 이메일, 소속부서, 직급Id, 외국인 여부, 입사일자. / 재직여부, 관리자여부 는 디폴트 처리 -->
+                            <th:block th:replace="~{fragments/common/input/inputSubmit :: submit(type='text', label='ID', id='userId', name='userId', placeholder='', required=true, readOnly=false, hidden=false)}"></th:block>
+                            <th:block th:replace="~{fragments/common/input/inputSubmit :: submit(type='password', label='비밀번호', id='userPw', name='userPw', placeholder='9~20자리 권장', required=true, readOnly=false, hidden=false)}"></th:block>
+                            <th:block th:replace="~{fragments/common/input/inputSubmit :: submit(type='text', label='사용자명', id='userNm', name='userNm', placeholder='', required=true, readOnly=false, hidden=false)}"></th:block>
+                            <th:block th:replace="~{fragments/common/input/inputSubmit :: submit(type='tel', label='연락처', id='tel', name='tel', placeholder='', required=true, readOnly=false, hidden=false)}"></th:block>
+                            <th:block th:replace="~{fragments/common/input/inputSubmit :: submit(type='email', label='메일주소', id='email', name='email', placeholder='', required=true, readOnly=false, hidden=false)}"></th:block>
+
+                            <th:block th:with="deptMap=${ {'예시1': '1', '예시2': '1'} }">
+                                <th:block
+                                    th:replace="~{fragments/common/input/select :: select(label='부서', id='dept', name='dept', options=${deptMap})}">
+                                </th:block>
+                            
+                                <!-- TODO: role 캐싱 데이터 -->
+                                <th:block
+                                    th:replace="~{fragments/common/input/select :: select(label='직급', id='roleId', name='roleId', options=${deptMap})}">
+                                </th:block>
+                            </th:block>
+                            
+                            <th:block th:with="frgnYnMap=${ {'외국인': 'Y', '내국인': 'N'} }">
+                                <th:block th:replace="~{fragments/common/input/select :: select(label='외국인여부', id='frgnYn', name='frgnYn', options=${frgnYnMap})}">
+                                </th:block>
+                            </th:block>
+
+                            <th:block th:replace="~{fragments/common/input/inputSubmit :: submit(type='date', label='입사일', id='joinYmd', name='joinYmd', placeholder='', required=true, readOnly=false, hidden=false)}"></th:block>
+                            <th:block th:replace="~{fragments/common/input/inputSubmit :: submit(type='text', label='비고', id='rmrk', name='rmrk', placeholder='', required=false, readOnly=false, hidden=false)}"></th:block>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+                    <button type="button" class="btn btn-primary">저장</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</html>

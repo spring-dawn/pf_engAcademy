@@ -122,7 +122,9 @@ form #inputBox {
 }
 
 /* label, input */
-.input-set label{
+.input-set{
+    display: flex;
+    align-items: center;
 }
 
 

@@ -42,3 +42,10 @@ a.bs-color{
     background-color: rgb(29, 111, 66);
     color: white;
 }
+
+label{
+    flex-shrink: 0;
+    font-weight: bold;
+    /*width: 80px;*/
+    margin-right: 10px;
+}
