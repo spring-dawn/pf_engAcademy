@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="f-select(label, name, options)">
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="select(label, id, name, options)">
     <!-- select, option 정의 -->
     <div class="input-set">
-        <label th:for="${name}" th:text="${label}">라벨명</label>
-        <select class="form-select-sm" th:name="${name}" th:id="${name}">
+        <label th:for="${id}" th:text="${label}">라벨명</label>
+        <select class="form-select-sm" th:id="${id}" th:name="${name}">
             <!-- 동적 설정 -->
             <th:block th:if="${options != null and !#maps.isEmpty(options)}">
                 <th:block th:each="opt : ${options}">

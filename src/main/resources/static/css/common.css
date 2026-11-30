@@ -42,17 +42,3 @@ a.bs-color{
     background-color: rgb(29, 111, 66);
     color: white;
 }
-
-.inputArea {
-    padding: 2px;
-    border: none;
-}
-
-
-
-
-/* title */
-.title.sub {
-    font-weight: bold;
-    font-size: large;
-}

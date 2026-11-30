@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="mo-footer(formId, api)">
+    <!-- 
+        모달 푸터(버튼 영역). 닫기 버튼은 필수, 그 외 이벤트 처리 버튼 커스텀.
+        바디의 폼과 푸터의 버튼 영역이 나뉘어 있으므로 이벤트 처리 유의.
+    -->
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+
+        <!-- 커스텀: form id, 이벤트 처리 api.. -->
+        <button type="button" class="btn btn-primary">저장</button>
+    </div>
+</html>

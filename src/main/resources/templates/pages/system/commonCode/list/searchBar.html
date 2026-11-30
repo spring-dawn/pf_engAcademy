@@ -4,18 +4,20 @@
         <form method="post" id="searchBar-form">
             <div id="inputBox" class="flex-shrink-0 p-3">
                 <!-- 이하 검색어 조각 구성 -->
-                <th:block th:replace="~{fragments/common/searchBarField/input :: f-input('number', '깊이', 'depth', '1~3', false, false)}"></th:block>
-                <th:block th:replace="~{fragments/common/searchBarField/input :: f-input('search', '코드', 'cmnCd', '', false, false)}"></th:block>
-                <th:block th:replace="~{fragments/common/searchBarField/input :: f-input('search', '코드값', 'val', '', false, false)}"></th:block>
+                 <th:block th:with="depthMap=${ {'전체': '', '1': '1', '2': '2', '3':'3'} }">
+                     <th:block th:replace="~{fragments/common/input/select :: select('깊이', 'searDepth', 'depth', ${depthMap})}"></th:block>
+                    </th:block>
+                <th:block th:replace="~{fragments/common/input/inputSear :: sear('search', '코드', 'searCmnCd', 'cmnCd', '', false)}"></th:block>
+                <th:block th:replace="~{fragments/common/input/inputSear :: sear('search', '코드값', 'SearVal', 'val', '', false)}"></th:block>
                 
                 <th:block th:with="useYnMap=${ {'전체': '', '사용중': 'Y', '미사용': 'N'} }">
-                 <th:block th:replace="~{fragments/common/searchBarField/select :: f-select('사용여부', 'useYn', ${useYnMap})}"></th:block>
+                 <th:block th:replace="~{fragments/common/input/select :: select('사용여부', 'searUseYn', 'useYn', ${useYnMap})}"></th:block>
                 </th:block>
             </div>
 
 
             <div id="btnBox">
-                <th:block th:replace="~{fragments/common/searchBarField/btn :: f-btn('button', 'btn-secondary', '조회', '')}"></th:block>
+                <th:block th:replace="~{fragments/common/btn/search :: btn-sf('button', 'btn-secondary', '조회', '')}"></th:block>
             </div>
         </form>
     </div>

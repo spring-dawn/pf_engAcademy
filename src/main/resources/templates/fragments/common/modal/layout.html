@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="mo-layout(id, size, title, formId, contents)">
+    <!-- 
+        form 제출용 모달. 기본 static 으로 배경을 클릭해도 닫히지 않음 
+        centered 는 고민 중.
+     -->
+    <div class="modal fade" th:id="${id}" data-bs-backdrop="static" tabindex="-1" th:aria-labelledby="|${id}Label|" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered" th:classappend="|modal-${moSize}|">
+        <!-- <div class="modal-dialog modal-dialog-scrollable"> -->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel" th:text="${title}">Modal title</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form action="" th:id="${formId}">
+                        <!-- eg -->
+                        <div id="inputBox" class="flex-shrink-0 p-3">
+                            <th:block
+                                th:replace="~{fragments/common/input/inputSubmit :: submit('search', 'ID', 'moId', 'id', '사용자ID', true, true, false)}">
+                            </th:block>
+                            <!-- <th:block
+                                th:replace="~{fragments/common/input/inputSear :: sear('search', '이름', 'moUserNm', 'userNm', '', false)}">
+                            </th:block>
+                        
+                            <th:block th:with="useYnMap=${ {'전체': '', '재직': 'Y', '퇴직': 'N'} }">
+                                <th:block th:replace="~{fragments/common/input/select :: select('재직여부', 'moUseYn', 'useYn', ${useYnMap})}">
+                                </th:block>
+                            </th:block>
+                            <th:block
+                                th:replace="~{fragments/common/input/inputSear :: sear('date', '입사일자', 'moJoinDt', 'joinDt', '', false)}">
+                            </th:block> -->
+                        </div>
+                    </form>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+                    <button type="button" class="btn btn-primary">저장</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</html>

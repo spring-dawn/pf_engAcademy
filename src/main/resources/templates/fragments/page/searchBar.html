@@ -7,15 +7,15 @@
                 <!-- 동적 생성 -->
                 <!-- label, input 세트 -->
                 <div class="input-set">
-                    <th:block th:replace="~{fragments/common/searchBarField/select :: f-select('검색어1', 'searchBar-input1')}"></th:block>
+                    <th:block th:replace="~{fragments/common/searchBarField/select :: select('검색어1', 'searchBar-input1')}"></th:block>
                 </div>
                 <div class="input-set">
                     <!-- <label for="searchBar-input2">검색어2</label>
                     <input type="text" id="searchBar-input2" name="searchBar-input2" class="form-control-sm datepicker"> -->
-                    <th:block th:replace="~{fragments/common/searchBarField/input :: f-input('text', '검색어2', 'searchBar-input2', '날짜', false, true, true)}"></th:block>
+                    <th:block th:replace="~{fragments/common/searchBarField/input :: sear('text', '검색어2', 'searchBar-input2', '날짜', false, true, true)}"></th:block>
                 </div>
                 <div class="input-set">
-                    <th:block th:replace="~{fragments/common/searchBarField/input :: f-input('text', '검색어3', 'searchBar-input3', '', false, false, false)}"></th:block>
+                    <th:block th:replace="~{fragments/common/searchBarField/input :: sear('text', '검색어3', 'searchBar-input3', '', false, false, false)}"></th:block>
                 </div>
                 <!-- <input type="text" id="datePicker" class="form-control" value="2019-06-27"> -->
             </div>

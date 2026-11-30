@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="f-input(type, label, name, placeholder, required, readOnly)">
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="sear(type, label, id, name, placeholder, readOnly)">
     <!-- 
         검색창 input 정의 
         type: 
@@ -27,17 +27,15 @@
             • file: 파일 업로드 선택(accept, multiple 속성 활용).
             • color: 색상 선택기.
      -->
-
-    <!-- TODO: checkbox, radio 등의 멀티초이스 기능은 따로 커스텀 -->
     <div class="input-set">
-        <label th:for="${name}" th:text="${label}">라벨명</label>
+        <label th:for="${id}" th:text="${label}">라벨명</label>
         <input 
-        class="form-control-sm"
-        th:type="${type}" 
-        th:id="${name}" th:name="${name}" 
-        th:placeholder="${placeholder}" 
-        th:required="${required}"
-        th:readOnly="${readOnly}"
+            class="form-control-sm"
+            th:type="${type}" 
+            th:id="${id}" 
+            th:name="${name}" 
+            th:placeholder="${placeholder}" 
+            th:readOnly="${readOnly}"
         >
     </div>
 </html>

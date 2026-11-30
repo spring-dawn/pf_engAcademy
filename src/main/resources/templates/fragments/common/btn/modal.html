@@ -1,0 +1,5 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="btn-mo(type, subClass, text, modalId)">
+    <!-- Modal 이벤트 버튼 -->
+    <button th:type="${type}" class="btn" th:classappend="${subClass}" th:text="${text}" data-bs-toggle="modal" th:attr="data-bs-target=|#${modalId}|">버튼명</button>
+</html>

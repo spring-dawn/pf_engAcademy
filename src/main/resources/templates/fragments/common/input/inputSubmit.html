@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="submit(type, label, id, name, placeholder, required, readOnly, hidden)">
+    <!-- modal, sub 페이지 등에서 데이터폼 제출을 목적으로 하는 input 커스텀 -->
+    <div class="input-set">
+        <th:block th:if="${hidden != true}">
+            <label th:for="${id}" th:text="${label}">라벨명</label>
+        </th:block>
+
+        <input 
+            class="form-control-sm"
+            th:type="${type}" 
+            th:id="${id}" 
+            th:name="${name}" 
+            th:placeholder="${placeholder}" 
+            th:required="${required}"
+            th:readOnly="${readOnly}"
+            th:hidden="${hidden}"
+        >
+    </div>
+</html>
