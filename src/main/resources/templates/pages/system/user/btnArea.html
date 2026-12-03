@@ -5,8 +5,6 @@
         <th:block th:replace="~{fragments/common/btn/modal :: btn-mo('button', 'btn-primary', '등록', 'userModal')}"></th:block>
     </div>
 
-    <!-- bs 모달 예제 -->
-    <!-- <th:block th:replace="~{fragments/common/modal/layout :: mo-layout(id='userModal', size='lg', title='사용자관리', formId='userForm', body='', submitFx='')}"></th:block> -->
-    <th:block th:replace="~{pages/system/user/modalTest :: modal(id='userModal', size='lg', title='사용자관리')}"></th:block>
-
+    <!-- bs 모달: layout + contents(body, footer) -->
+    <th:block th:replace="~{fragments/common/modal/layout :: mo-layout(modalId='userModal', size='lg', title='사용자관리', contents=~{pages/system/user/modal :: modal(userForm)})}"></th:block>
 </html>

@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="footer(formId)">
+    <!-- 저장(submit) 시 formId 사용하여 이벤트 처리. 만약 추가 커스텀이 생기면 modalBody 에 합치기. -->
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+        <!-- <button type="button" class="btn btn-primary" th:attr="data-formId=${formId}" th:onclick="${submitFx}">저장</button> -->
+        <button type="button" class="btn btn-primary" th:attr="data-formId=${formId}">저장</button>
+    </div>
+</html>

@@ -1,11 +1,18 @@
 <!DOCTYPE html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="submit(type, label, name, placeholder, required, readOnly, hidden)">
-    <!-- modal, sub 페이지 등에서 데이터폼 제출을 목적으로 하는 input 커스텀 -->
+    <!-- modal 전용 grid input. col 단위 구성 -->
+
     <div class="input-set">
+        <!-- hidden 속성에 따른 label 표시여부 -->
         <th:block th:if="${hidden != true}">
+            <!-- required 여부에 따른 * 표시-->
+            <!-- <th:block th:if="${required == true}">
+                <span style="color: red;">*</span>
+            </th:block> -->
+            
             <label class="label-modal" th:for="${name}" th:text="${label}">라벨명</label>
         </th:block>
-
+        
         <input 
             class="form-control form-control-sm"
             th:type="${type}" 

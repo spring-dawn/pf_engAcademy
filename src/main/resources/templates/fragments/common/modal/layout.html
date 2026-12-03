@@ -1,33 +1,23 @@
 <!DOCTYPE html>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="mo-layout(id, size, title, formId, body, submitFx)">
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="mo-layout(modalId, size, title, contents)">
     <!-- 
-        form 제출용 모달. 기본 static 으로 배경을 클릭해도 닫히지 않음 
-        centered 는 고민 중.
+        form 제출용 모달. 기본 static 으로 배경을 클릭해도 닫히지 않음.
      -->
-    <div class="modal fade" th:id="${id}" data-bs-backdrop="static" tabindex="-1" th:aria-labelledby="|${id}Label|" aria-hidden="true">
+        
+    <div class="modal fade" th:id="${modalId}" data-bs-backdrop="static" tabindex="-1" th:aria-labelledby="|${modalId}Label|" aria-hidden="true">
         <!-- <div class="modal-dialog modal-dialog-scrollable"> -->
+
         <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered" th:classappend="|modal-${size}|">
             <div class="modal-content">
+
                 <div class="modal-header">
                     <h1 class="modal-title fs-5" id="exampleModalLabel" th:text="${title}">Modal title</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
-                <div class="modal-body">
-                    <form action="" th:id="${formId}">
-                        <div id="inputBox" class="flex-shrink-0 p-3">
-                            <th:block
-                                th:replace="~{fragments/common/input/inputSubmit :: submit('search', 'ID', 'moId', 'id', '사용자ID', true, true, false)}">
-                            </th:block>
-                        </div>
-                    </form>
-                </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
-                    <!-- 저장(submit) 시 formId 사용하여 이벤트 처리 -->
-                    <button type="button" class="btn btn-primary">저장</button>
-                </div>
+                <!-- body & footer -->
+                <th:block th:replace="${contents}"></th:block>
             </div>
         </div>
     </div>

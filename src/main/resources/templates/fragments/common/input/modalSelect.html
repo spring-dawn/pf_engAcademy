@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="select(label, name, options)">
+    <div class="input-set">
+        <!-- label + select -->
+        <label class="label-modal" th:for="${name}" th:text="${label}">라벨명</label>
+
+        <select class="form-control form-select-sm" th:id="${name}" th:name="${name}">
+            <!-- 동적 설정 -->
+            <th:block th:if="${options != null and !#maps.isEmpty(options)}">
+                <th:block th:each="opt : ${options}">
+                    <option th:text="${opt.key}" th:value="${opt.value}">옵션</option>
+                </th:block>
+            </th:block>
+
+            <th:block th:unless="${options != null and !#maps.isEmpty(options)}">
+                <option value="">전체</option>
+            </th:block>
+        </select>
+    </div>
+</html>

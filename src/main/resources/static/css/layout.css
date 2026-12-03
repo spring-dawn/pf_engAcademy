@@ -126,6 +126,7 @@ form #inputBox {
     display: flex;
     align-items: center;
 }
+/*.input-set .label-modal{ width: 5rem}*/
 
 
 form #btnBox{
