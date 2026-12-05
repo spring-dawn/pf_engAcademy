@@ -37,7 +37,7 @@
 
                 <th:block th:with="frgnYnMap=${ {'내국인': 'N', '외국인': 'Y'} }">
                     <div class="col"
-                        th:insert="~{fragments/common/input/modalSelect :: select(label='외국인여부', name='frgnYn', options=${frgnYnMap})}">
+                        th:insert="~{fragments/common/input/modalSelect :: select(label='외국인', name='frgnYn', options=${frgnYnMap})}">
                     </div>
                 </th:block>
 

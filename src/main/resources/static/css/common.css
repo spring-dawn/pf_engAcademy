@@ -46,9 +46,5 @@ a.bs-color{
 label{
     flex-shrink: 0;
     font-weight: bold;
-    margin-right: 10px;
-}
-
-.label-modal{
-    width: 5rem;
+    /*flex-shrink: 0;*/
 }

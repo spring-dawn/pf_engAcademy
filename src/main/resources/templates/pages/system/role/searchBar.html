@@ -4,10 +4,10 @@
         <form method="post" id="searchBar-form">
             <div id="inputBox" class="flex-shrink-0 p-3">
                 <!-- 이하 검색어 조각 구성 -->
-                <th:block th:replace="~{fragments/common/input/inputSear :: sear('search', '권한명', 'searRoleNm', 'roleNm', '', false)}"></th:block>
+                <th:block th:replace="~{fragments/common/input/inputSear :: sear(type='search', label='권한명', id='searRoleNm', name='roleNm', placeholder='권한명')}"></th:block>
                 
                 <th:block th:with="useYnMap=${ {'전체': '', '사용중': 'Y', '미사용': 'N'} }">
-                 <th:block th:replace="~{fragments/common/input/select :: select('사용여부', 'searUseYn', 'useYn', ${useYnMap})}"></th:block>
+                 <th:block th:replace="~{fragments/common/input/selectSear :: sear(label='사용여부', id='searUseYn', name='useYn', options=${useYnMap})}"></th:block>
                 </th:block>
             </div>
 

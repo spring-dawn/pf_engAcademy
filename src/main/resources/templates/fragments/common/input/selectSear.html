@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="select(label, id, name, options)">
-    <!-- select, option 정의 -->
-    <div class="input-set">
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="sear(label, id, name, options)">
+    <!-- 검색필드용 select, option 정의. 데이터 제출용 폼과 혼동되지 않도록 id, name 별도 사용 -->
+    <div class="input-sear">
         <label th:for="${id}" th:text="${label}">라벨명</label>
-        <select class="form-control form-select-sm" th:id="${id}" th:name="${name}">
-            <!-- 동적 설정 -->
+
+        <select class="form-control form-select-sm text-center" th:id="${id}" th:name="${name}">
+            <!-- options 설정 -->
             <th:block th:if="${options != null and !#maps.isEmpty(options)}">
                 <th:block th:each="opt : ${options}">
                     <option th:text="${opt.key}" th:value="${opt.value}">옵션</option>

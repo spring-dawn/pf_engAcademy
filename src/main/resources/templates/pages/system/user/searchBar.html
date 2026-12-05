@@ -1,24 +1,20 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="searchBar">
-    <!-- search bar 는 검색창 및 검색 버튼 포함한 영역 -->
     <div id="searchBar-container">
         <form method="post" id="searchBar-form">
-            <div id="inputBox" class="flex-shrink-0 p-3">
-                <!-- 이하 검색어 조각 구성 -->
-                <th:block th:replace="~{fragments/common/input/inputSear :: sear('search', 'ID', 'searId', 'id', '사용자ID', false)}"></th:block>
-                <th:block th:replace="~{fragments/common/input/inputSear :: sear('search', '이름', 'searUserNm', 'userNm', '', false)}"></th:block>
 
+            <!-- 검색어 입력 조각 구성 -->
+            <div id="inputBox" class="flex-shrink-0 p-2">
+                <th:block th:replace="~{fragments/common/input/inputSear :: sear(type='search', label='ID', id='searUserId', name='userId', placeholder='사용자ID')}"></th:block>
+                <th:block th:replace="~{fragments/common/input/inputSear :: sear(type='search', label='이름', id='searUserNm', name='userNm', placeholder='')}" ></th:block>
+
+                <th:block th:replace="~{fragments/common/input/inputSear :: sear(type='date', label='입사일자', id='searJoinDt', name='joinDt', placeholder='')}" ></th:block>
                 <th:block th:with="useYnMap=${ {'전체': '', '재직': 'Y', '퇴직': 'N'} }">
-                 <th:block th:replace="~{fragments/common/input/select :: select('재직여부', 'searchUseYn', 'useYn', ${useYnMap})}"></th:block>
+                 <th:block th:replace="~{fragments/common/input/selectSear :: sear(label='재직여부', id='searUseYn', name='useYn', options=${useYnMap})}"></th:block>
                 </th:block>
-                <th:block th:replace="~{fragments/common/input/inputSear :: sear('date', '입사일자', 'searJoinDt', 'joinDt', '', false)}" ></th:block>
-                <!-- ~
-                <th:block th:replace="~{fragments/common/searchBarField/input :: sear('date', '퇴사일자', 'quitDt', '', false, false)}" ></th:block> 
-                -->
             </div>
 
-
+            <!-- 검색 버튼 -->
             <div id="btnBox">
-                <!-- <button type="button" class="btn btn-secondary" aria-label="Search">조회</button> -->
                 <th:block th:replace="~{fragments/common/btn/search :: btn-sf('button', 'btn-secondary', '조회', '')}"></th:block>
                 <!-- <th:block th:replace="~{fragments/common/searchBarField/btn :: btn('reset', 'btn-light btn-sm', '초기화', '')}"></th:block> -->
                 <!-- <th:block th:replace="~{fragments/common/searchBarField/btn :: btn('button', 'btn-excel', 'Excel', '')}"></th:block> -->

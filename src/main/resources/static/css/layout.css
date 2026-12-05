@@ -5,7 +5,7 @@ body, * {
     padding: 0;
 }
 *{
-    outline: red 1px solid;
+    /*outline: red 1px solid;*/
 }
 
 /* 
@@ -104,16 +104,16 @@ main{
 }
 
 
+/* 검색창 */
 #searchBar-container{
     flex: 1; display: flex;
 }
-/* TODO */
-#searchBar-container form{
+#searchBar-container #searchBar-form{
     flex: 1;
-    background-color: pink;
+    /*background-color: pink;*/
     display: flex;
 }
-form #inputBox {
+#searchBar-form #inputBox {
     flex: 9;
     display: flex;
     align-items: center;
@@ -121,13 +121,27 @@ form #inputBox {
     flex-wrap: wrap;
 }
 
-/* label, input */
-.input-set{
+/* sear. label 박스가 없음 */
+.input-sear{
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+}
+.input-sear label{
+    margin-right: 5px;
+}
+
+
+/* grid(row, col). 내부 label 박스 처리.  */
+.row .col {
     display: flex;
     align-items: center;
 }
-/*.input-set .label-modal{ width: 5rem}*/
-
+.col .labelBox{
+    width: 6rem;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
 
 form #btnBox{
     flex: 1;
@@ -137,6 +151,8 @@ form #btnBox{
     gap: 10px;
 }
 
+
+/* 버튼 영역 및 모달 */
 #btnArea-container{
     flex: 0.5;
     display: flex;
@@ -145,6 +161,8 @@ form #btnBox{
     gap: 10px;
 }
 
+
+/* 컨텐츠 영역 */
 #grid-container{
     background-color: rgb(207, 207, 207);
     flex: 8;

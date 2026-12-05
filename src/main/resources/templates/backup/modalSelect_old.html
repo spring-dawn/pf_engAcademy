@@ -2,7 +2,7 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="select(label, name, options)">
     <div class="input-set">
         <!-- label + select -->
-        <label class="label-modal" th:for="${name}" th:text="${label}">라벨명</label>
+        <label class="labelBox" th:for="${name}" th:text="${label}">라벨명</label>
 
         <select class="form-control form-select-sm" th:id="${name}" th:name="${name}">
             <!-- 동적 설정 -->

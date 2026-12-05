@@ -1,12 +1,8 @@
 package portfolio.eams.controller.view.pages;
 
-import groovy.util.logging.Slf4j;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-@Slf4j
 @Controller
 public class PageController {
     /*

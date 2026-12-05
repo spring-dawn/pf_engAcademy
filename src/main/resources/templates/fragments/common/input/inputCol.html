@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="submit(type, size, label, name, placeholder, required, readOnly, hidden)">
+<!-- modal 전용 grid input. col 단위 구성 -->
+
+    <div class="col" th:classappend="${size != '' ? 'col-' + size : ''}" th:hidden="${hidden}">
+        <!-- label -->
+        <div class="labelBox">
+            <!-- required 여부에 따른 * 표시-->
+            <th:block th:if="${required == true}">
+                <span class="text-danger">*</span>
+            </th:block>
+
+            <label th:for="${name}" th:text="${label}">
+                라벨명
+            </label>
+        </div>
+
+        <!-- input field -->
+        <input class="form-control form-control-sm" 
+            th:type="${type}" 
+            th:id="${name}" 
+            th:name="${name}"
+            th:placeholder="${placeholder}" 
+            th:required="${required}" 
+            th:readOnly="${readOnly}" 
+            th:hidden="${hidden}">
+    </div>
+
+</html>

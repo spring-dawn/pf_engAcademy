@@ -5,13 +5,13 @@
             <div id="inputBox" class="flex-shrink-0 p-3">
                 <!-- 이하 검색어 조각 구성 -->
                  <th:block th:with="depthMap=${ {'전체': '', '1': '1', '2': '2', '3':'3'} }">
-                     <th:block th:replace="~{fragments/common/input/select :: select('깊이', 'searDepth', 'depth', ${depthMap})}"></th:block>
+                     <th:block th:replace="~{fragments/common/input/selectSear :: sear(label='깊이', id='searDepth', name='depth', options=${depthMap})}"></th:block>
                     </th:block>
-                <th:block th:replace="~{fragments/common/input/inputSear :: sear('search', '코드', 'searCmnCd', 'cmnCd', '', false)}"></th:block>
-                <th:block th:replace="~{fragments/common/input/inputSear :: sear('search', '코드값', 'SearVal', 'val', '', false)}"></th:block>
-                
+                <th:block th:replace="~{fragments/common/input/inputSear :: sear(type='search', label='코드', id='searCmnCd', name='cmnCd', placeholder='코드')}"></th:block>
+                <th:block th:replace="~{fragments/common/input/inputSear :: sear(type='search', label='코드값', id='searVal', name='val', placeholder='코드값')}"></th:block>
+
                 <th:block th:with="useYnMap=${ {'전체': '', '사용중': 'Y', '미사용': 'N'} }">
-                 <th:block th:replace="~{fragments/common/input/select :: select('사용여부', 'searUseYn', 'useYn', ${useYnMap})}"></th:block>
+                 <th:block th:replace="~{fragments/common/input/selectSear :: sear(label='사용여부', id='searUseYn', name='useYn', options=${useYnMap})}"></th:block>
                 </th:block>
             </div>
 

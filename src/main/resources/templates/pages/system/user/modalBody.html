@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="contents(formId)">
+    <!-- form 부터 page 단위로 맞게 작성 -->
+    <div class="modal-body">
+        <form action="" th:id="${formId}" class="container">
+            <div class="row row-cols-2 g-2 gx-3">
+                <div
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='', label='ID', id='userId', name='userId', placeholder='', required=true, readOnly=false, hidden=false)}">
+                </div>
+                <div
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='password', size='', label='비밀번호', id='userPw', name='userPw', placeholder='9~20자리', required=true, readOnly=false, hidden=false)}">
+                </div>
+
+                <div
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='', label='이름', id='userNm', name='userNm', placeholder='', required=true, readOnly=false, hidden=false)}">
+                </div>
+                <div
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='tel', size='', label='연락처', id='tel', name='tel', placeholder='010-0000-0000', required=true, readOnly=false, hidden=false)}">
+                </div>
+                <div
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='email', size='', label='이메일', id='email', name='email', placeholder='example@email.com', required=true, readOnly=false, hidden=false)}">
+                </div>
+
+                <div
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='', label='닉네임', id='nickNm', name='nickNm', placeholder='', required=false, readOnly=false, hidden=false)}">
+                </div>
+
+                <th:block th:with="deptMap=${ {'예시1': '1', '예시2': '1'} }">
+                    <div
+                        th:replace="~{fragments/common/input/selectCol :: submit(label='부서', size='',  name='dept', options=${deptMap})}">
+                    </div>
+                    <div 
+                        th:replace="~{fragments/common/input/selectCol :: submit(label='직급',  size='',name='roleId', options=${deptMap})}">
+                    </div>
+                </th:block>
+
+                <th:block th:with="frgnYnMap=${ {'내국인': 'N', '외국인': 'Y'} }">
+                    <div 
+                        th:replace="~{fragments/common/input/selectCol :: submit(label='외국인', size='',name='frgnYn', options=${frgnYnMap})}">
+                    </div>
+                </th:block>
+
+                <div 
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='date', size='',label='입사일', name='joinYmd', placeholder='', required=true, readOnly=false, hidden=false)}">
+                </div>
+                <div class="col-12"
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='12', label='비고', name='rmrk', placeholder='', required=false, readOnly=false, hidden=false)}">
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+
+    <!-- footer -->
+    <th:block th:replace="~{fragments/common/modal/footer :: footer(${formId})}"></th:block>
+
+</html>
