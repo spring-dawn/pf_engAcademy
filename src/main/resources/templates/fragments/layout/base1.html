@@ -2,30 +2,30 @@
 <!-- 타임리프 사용, 레이아웃 선언 페이지 -->
 <html lang="ko" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 
-<!-- 상대 경로 prefix /templates/ -->
-<head th:replace="~{fragments/head :: head}">
-</head>
+    <!-- 상대 경로 prefix /templates/ -->
+    <head th:replace="~{fragments/layout/head :: head}">
+    </head>
 
-<!-- 
-pages base1.
-thymeleaf layout 기능인 경우 prefix(layout-)  붙여 명명
+    <!-- 
+        pages base1.
+        thymeleaf layout 기능인 경우 prefix(layout-)  붙여 명명
 
-container : 전체 화면 배치를 위해 필요한 컴포넌트(대)
-box : 공통 기능 요소 등 비슷한 작은 분류를 묶을 때 필요한 컴포넌트(소)
- -->
+        container : 전체 화면 배치를 위해 필요한 컴포넌트(대)
+        box : 공통 기능 요소 등 비슷한 작은 분류를 묶을 때 필요한 컴포넌트(중소)
+    -->
 
-<body>
-    <div id="layout-container" class="container-fluid">
-        <header th:replace="~{fragments/header :: header}"></header>
-        <nav th:replace="~{fragments/sideBar :: sideBar}"></nav>
-        <div id="layout-mainBox">
-            <main class="p-2">
-                <!-- contents 는 url 따라 갈아끼우기 -->
-                <div layout:fragment="main">
-                </div>
-            </main>
+    <body>
+        <div id="layout-container" class="container-fluid">
+            <header th:replace="~{fragments/layout/header :: header}"></header>
+            <nav th:replace="~{fragments/layout/sideBar :: sideBar}"></nav>
+            <div id="layout-mainBox">
+                <main class="p-2">
+                    <!-- contents 는 url 따라 갈아끼우기 -->
+                    <div layout:fragment="main">
+                    </div>
+                </main>
+            </div>
         </div>
-    </div>
-</body>
+    </body>
 
 </html>

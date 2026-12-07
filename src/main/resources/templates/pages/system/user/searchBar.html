@@ -8,6 +8,7 @@
                 <th:block th:replace="~{fragments/common/input/inputSear :: sear(type='search', label='이름', id='searUserNm', name='userNm', placeholder='')}" ></th:block>
 
                 <th:block th:replace="~{fragments/common/input/inputSear :: sear(type='date', label='입사일자', id='searJoinDt', name='joinDt', placeholder='')}" ></th:block>
+                
                 <th:block th:with="useYnMap=${ {'전체': '', '재직': 'Y', '퇴직': 'N'} }">
                  <th:block th:replace="~{fragments/common/input/selectSear :: sear(label='재직여부', id='searUseYn', name='useYn', options=${useYnMap})}"></th:block>
                 </th:block>
