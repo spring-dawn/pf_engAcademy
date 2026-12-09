@@ -7,6 +7,10 @@
         <div th:replace="~{fragments/common/pgNav :: pgNav}"></div>
         <div th:replace="~{pages/system/user/searchBar}"></div>
         <div th:replace="~{pages/system/user/btnArea :: btnArea}"></div>
-        <div th:replace="~{fragments/page/grid :: grid}"></div>
+
+        <div id="contents-container" class="p-0">
+            <div id="myGrid" class="grid"></div>
+        </div>
+        
     </th:block>
 </html>

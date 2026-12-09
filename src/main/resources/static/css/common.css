@@ -16,9 +16,9 @@ a{
     text-decoration: none;
     color: inherit;
 }
-a.bs-color{
-    color: white;
-}
+/*a.bs-color{*/
+/*    color: white;*/
+/*}*/
 
 
 /* button */
@@ -33,9 +33,9 @@ a.bs-color{
     color: black;
 } */
 
-.btn.bs-color{
-    color: white;
-}
+/*.btn.bs-color{*/
+/*    color: white;*/
+/*}*/
 
 
 .btn.btn-excel {
