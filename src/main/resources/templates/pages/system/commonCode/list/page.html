@@ -5,9 +5,14 @@
 
     <!-- 페이지 조각명을 main 으로 명명해서 레이아웃과 맞춰준다 -->
     <th:block layout:fragment="main">
-        <th:block th:replace="~{fragments/common/pgNav :: pgNav}"></th:block>
-        <!-- <th:block th:replace="~{pages/system/commonCode/list/searchBar}"></th:block> -->
-        <!-- <th:block th:replace="~{pages/system/commonCode/list/btnArea :: btnArea}"></th:block> -->
-        <!-- <th:block th:replace="~{fragments/page/grid :: grid}"></th:block> -->
+        <div th:replace="~{fragments/common/pgNav :: pgNav}"></div>
+        <div th:replace="~{pages/system/commonCode/list/searchBar}"></div>
+        <div th:replace="~{pages/system/commonCode/list/btnArea :: btnArea}"></div>
+
+        <div id="contents-container">
+            <div id="grid1" class="grid">asdf</div>
+            <div id="grid2" class="grid">asdf</div>
+            <div id="grid3" class="grid">asdf</div>
+        </div>
     </th:block>
 </html>

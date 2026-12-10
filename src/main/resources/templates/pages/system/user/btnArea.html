@@ -5,5 +5,5 @@
     </div>
 
     <!-- bs 모달: layout + contents(body, footer) -->
-    <th:block th:replace="~{fragments/common/modal/layout :: mo-layout(modalId='userModal', size='lg', title='사용자관리', contents=~{pages/system/user/modalBody :: contents(formId='userForm')} )}"></th:block>
+    <div th:replace="~{fragments/common/modal/layout :: mo-layout(modalId='userModal', size='lg', title='사용자관리', contents=~{pages/system/user/modalBody :: contents(formId='userForm')} )}"></div>
 </html>

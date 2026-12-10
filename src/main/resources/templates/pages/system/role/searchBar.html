@@ -2,18 +2,24 @@
     <!-- search bar 는 검색창 및 검색 버튼 포함한 영역 -->
     <div id="searchBar-container">
         <form method="post" id="searchBar-form">
-            <div id="inputBox" class="flex-shrink-0 p-3">
-                <!-- 이하 검색어 조각 구성 -->
-                <th:block th:replace="~{fragments/common/input/inputSear :: sear(type='search', label='권한명', id='searRoleNm', name='roleNm', placeholder='권한명')}"></th:block>
-                
+
+            <div id="inputBox" class="flex-shrink-0 p-2">
+                <th:block th:with="roleMap=${ {'전체': '', '관리자': '1', '강사': '2', '팀장': '3'} }">
+                    <div th:replace="~{fragments/common/input/selectSear :: sear(label='권한명', id='searRoleNm', name='roleNm', options=${roleMap} )}"></div>
+                </th:block>
+
                 <th:block th:with="useYnMap=${ {'전체': '', '사용중': 'Y', '미사용': 'N'} }">
-                 <th:block th:replace="~{fragments/common/input/selectSear :: sear(label='사용여부', id='searUseYn', name='useYn', options=${useYnMap})}"></th:block>
+                    <div th:replace="~{fragments/common/input/selectSear :: sear(label='사용여부', id='searUseYn', name='useYn', options=${useYnMap} )}"></div>
+                </th:block>
+
+                <th:block th:with="sysYnMap=${ {'전체': '', '필수': 'Y', '선택': 'N'} }">
+                    <div th:replace="~{fragments/common/input/selectSear :: sear(label='필수여부', id='searSysYn', name='sysYn', options=${sysYnMap} )}"></div>
                 </th:block>
             </div>
 
 
             <div id="btnBox">
-                <th:block th:replace="~{fragments/common/btn/search :: btn-sf('button', 'btn-secondary', '조회', '')}"></th:block>
+                <div th:replace="~{fragments/common/btn/search :: btn-sf('button', 'btn-secondary', '조회', '')}"></div>
             </div>
         </form>
     </div>

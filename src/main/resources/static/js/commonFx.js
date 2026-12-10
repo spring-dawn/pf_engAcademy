@@ -5,43 +5,70 @@ window.onload = function () {
     console.log('현재 경로:', window.location.pathname);
 
     // ag-grid 사용 테스트
-    agGrid.enableDevValidations();
+    // agGrid.enableDevValidations();
     myGrid();
 }
 
 
 function myGrid() {
-    const gridOptions = {
-        // Row Data: The data to be displayed.
-        rowData: [
-            { userId: "test1", userNm: "test1", useYn: "Y", roleNm: "관리자", tel: "010-1234-5678", email: "test1@example.com", frgnYn: "N" },
-            { userId: "test1", userNm: "test1", useYn: "Y", roleNm: "관리자", tel: "010-1234-5678", email: "test1@example.com", frgnYn: "N" },
-            { userId: "test1", userNm: "test1", useYn: "Y", roleNm: "관리자", tel: "010-1234-5678", email: "test1@example.com", frgnYn: "N" },
-            { userId: "test1", userNm: "test1", useYn: "Y", roleNm: "관리자", tel: "010-1234-5678", email: "test1@example.com", frgnYn: "N" },
-            { userId: "test1", userNm: "test1", useYn: "Y", roleNm: "관리자", tel: "010-1234-5678", email: "test1@example.com", frgnYn: "N" },
-            { userId: "test1", userNm: "test1", useYn: "Y", roleNm: "관리자", tel: "010-1234-5678", email: "test1@example.com", frgnYn: "N" },
-            { userId: "test1", userNm: "test1", useYn: "Y", roleNm: "관리자", tel: "010-1234-5678", email: "test1@example.com", frgnYn: "N" },
-        ],
-        // Column Definitions: Defines the columns to be displayed.
-        columnDefs: [
-            { field: "userId", headerName: "ID" },
-            { field: "userNm", headerName: "사용자명" },
-            { field: "useYn", headerName: "재직여부" },
-            { field: "roleNm", headerName: "역할명" },
-            { field: "tel", headerName: "연락처" },
-            { field: "email", headerName: "이메일" },
-            { field: "frgnYn", headerName: "외국인여부" }
-        ],
-        defaultColDef: {
-            flex: 1,
-        },
+    //define some sample data
+    const tabledata = [
+        {id:1, name:"Oli Bob", age:"12", col:"red", dob:""},
+        {id:2, name:"Mary May", age:"1", col:"blue", dob:"14/05/1982"},
+        {id:3, name:"Christine Lobowski", age:"42", col:"green", dob:"22/05/1982"},
+        {id:4, name:"Brendon Philips", age:"125", col:"orange", dob:"01/08/1980"},
+        {id:5, name:"Margret Marmajuke", age:"16", col:"yellow", dob:"31/01/1999"},
+    ];
+    //create Tabulator on DOM element with id "example-table"
+    let table = new Tabulator("#myGrid", {
+        // height:205, // set height of table (in CSS or here), this enables the Virtual DOM and improves render speed dramatically (can be any valid css height value)
+        data:tabledata, //assign data to table
+        layout:"fitColumns", //fit columns to width of table (optional)
 
-        // 클라이언트 페이징
-        pagination: true,
-        paginationPageSize: 5,
-        paginationPageSizeSelector: [3, 5, 10],
-    };
+        pagination:"local", // server 일 수 있음.
+        paginationSize:6,
+        paginationSizeSelector:[3, 6, 8, 10],
+        movableColumns:true,
+        paginationCounter:"rows",
 
-    const myGridElement = document.querySelector('#myGrid');
-    agGrid.createGrid(myGridElement, gridOptions);
+        columns:[ //Define Table Columns
+            {title:"Name", field:"name", width:150},
+            {title:"Age", field:"age", hozAlign:"left", formatter:"progress"},
+            {title:"Favourite Color", field:"col"},
+            {title:"Date Of Birth", field:"dob", sorter:"date", hozAlign:"center"},
+        ],
+    });
+
+    //trigger an alert message when the row is clicked
+    // table.on("rowClick", function(e, row){ 
+    //     alert("Row " + row.getData().id + " Clicked!!!!");
+    // });
+
+    new Tabulator("#roleGrid", {
+        data:tabledata, //assign data to table
+        layout:"fitColumns", //fit columns to width of table (optional)
+
+        columns:[ //Define Table Columns
+            {title:"Name", field:"name", width:150},
+            {title:"Age", field:"age", hozAlign:"left", formatter:"progress"},
+            {title:"Favourite Color", field:"col"},
+            {title:"Date Of Birth", field:"dob", sorter:"date", hozAlign:"center"},
+        ],
+    });
+
+
 }
+
+
+
+// function createGridTest(tagId, rowData, colDefs) {
+//     console.log("전역 재사용 그리드 함수 실행");
+
+//     let table = new Tabulator(tagId, {
+//         height: 205, // set height of table (in CSS or here), this enables the Virtual DOM and improves render speed dramatically (can be any valid css height value)
+//         data: rowData, //assign data to table
+//         layout: "fitColumns", //fit columns to width of table (optional)
+//         columns: colDefs, //Define Table Columns
+//     });
+
+// }

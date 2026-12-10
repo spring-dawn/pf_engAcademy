@@ -1,0 +1,35 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="contents(formId)">
+    <div class="modal-body">
+        <form action="" th:id="${formId}" class="container">
+            <div class="row row-cols-2 g-2 gx-3">
+                <div
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='', label='코드', id='cmnCd', name='cmnCd', placeholder='영문 20자 이하', required=true, readOnly=false, hidden=false)}">
+                </div>
+
+                <div
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='', label='코드값', id='val', name='val', placeholder='', required=true, readOnly=false, hidden=false)}">
+                </div>
+
+                <th:block th:with="rootMap=${ {'해당없음': '', '예시1': '1', '예시2': '1'} }">
+                    <div
+                        th:replace="~{fragments/common/input/selectCol :: submit(label='Lv1', size='',  name='parentId', options=${rootMap})}">
+                    </div>
+                </th:block>
+
+                <th:block th:with="middleMap=${ {'해당없음': '', '예시1': '1', '예시2': '1'} }">
+                    <div
+                        th:replace="~{fragments/common/input/selectCol :: submit(label='Lv2', size='',  name='parentId', options=${middleMap})}">
+                    </div>
+                </th:block>
+
+                <div class="col-12"
+                  th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='12', label='비고', name='rmrk', placeholder='', required=false, readOnly=false, hidden=false)}">
+                </div>
+            </div>
+        </form>
+    </div>
+
+
+    <!-- 푸터 -->
+    <div th:replace="~{fragments/common/modal/footer :: footer(${formId})}"></div>
+</html>

@@ -1,0 +1,35 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="contents(formId)">
+    <div class="modal-body">
+        <form action="" th:id="${formId}" class="container">
+            <div class="row row-cols-2 g-2 gx-3">
+                <div
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='', label='권한명', id='roleNm', name='roleNm', placeholder='', required=true, readOnly=false, hidden=false)}">
+                </div>
+
+                <th:block th:with="sysYnMap=${ {'필수': 'Y', '선택': 'N'} }">
+                    <div
+                        th:replace="~{fragments/common/input/selectCol :: submit(label='시스템 여부', size='',  name='sysYn', options=${sysYnMap})}">
+                    </div>
+                </th:block>
+
+                <div
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='12', label='비고', id='rmrk', name='rmrk', placeholder='상세', required=false, readOnly=false, hidden=false)}">
+                </div>
+
+                <!-- TODO: 정렬순서는 어케 다뤄야 할까. -->
+                <div
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='number', size='', label='정렬순서', id='sortSeq', name='sortSeq', placeholder='', required=true, readOnly=false, hidden=true)}">
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="text-center">메뉴 연결</div>
+                <div id="roleGrid"></div>
+            </div>
+        </form>
+    </div>
+
+
+    <!-- footer -->
+    <div th:replace="~{fragments/common/modal/footer :: footer(${formId})}"></div>
+</html>
