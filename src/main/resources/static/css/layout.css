@@ -83,8 +83,8 @@ header h2 {flex: 9; margin: auto; text-align: center;}
  */
 
 main{
-    width: 100%; height: 100%;
-    /* background-color: white; */
+    /* width: 100%; height: 100%; */
+    flex:1;
     display: flex;
     flex-direction: column;
 }
@@ -92,7 +92,8 @@ main{
 #pgNav-container{
     border-bottom: 1px solid gray;
     align-items: center;
-    flex: 0.5;
+    /* flex: 0.5; */
+    height: 45px;
     display: flex;
 }
 #pgNav-container span{
@@ -102,13 +103,13 @@ main{
 }
 
 
-/* 검색창 */
+/* ================================== 검색창 ===================================== */
 #searchBar-container{
-    flex: 1; display: flex;
+    height: 85px;
+    display: flex;
 }
 #searchBar-container #searchBar-form{
     flex: 1;
-    /*background-color: pink;*/
     display: flex;
 }
 #searchBar-form #inputBox {
@@ -150,9 +151,9 @@ form #btnBox{
 }
 
 
-/* 버튼 영역 및 모달 */
+/* ==================================== 버튼 영역 및 모달 =========================== */
 #btnArea-container{
-    flex: 0.5;
+    height: 42px;
     display: flex;
     justify-content: right;
     align-items: center;
@@ -160,15 +161,27 @@ form #btnBox{
 }
 
 
-/* 컨텐츠 영역 */
-#contents-container{
-    background-color: rgb(207, 207, 207);
-    flex: 8;
+/* ================================= 컨텐츠 영역(나머지 공간 전부) =========================== */
+main .contents-container{
+    background-color: rgb(238, 238, 238);
+    flex: 1; 
     display: flex;
 }
-#contents-container .grid{
-    flex:1;
-    /* width: 100%; height: 100%; */
+main .contents-container.col{flex-direction: column;}
+
+/* 내부 컨테이너 flex:1, 제목 + 그리드 조합은 col 순서 */
+.contents-container .gridBox {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
+/* 그리드-태뷸레이터 레이아웃 */
+.gridBox .grid-tbltr{
+    flex: 1;
+}
+
+
+
+
 
 

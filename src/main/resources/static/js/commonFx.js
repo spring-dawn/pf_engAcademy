@@ -26,8 +26,8 @@ function myGrid() {
         layout:"fitColumns", //fit columns to width of table (optional)
 
         pagination:"local", // server 일 수 있음.
-        paginationSize:6,
-        paginationSizeSelector:[3, 6, 8, 10],
+        paginationSize:10,
+        paginationSizeSelector:[10, 15, 20, 50],
         movableColumns:true,
         paginationCounter:"rows",
 
@@ -38,15 +38,20 @@ function myGrid() {
             {title:"Date Of Birth", field:"dob", sorter:"date", hozAlign:"center"},
         ],
     });
-
     //trigger an alert message when the row is clicked
     // table.on("rowClick", function(e, row){ 
     //     alert("Row " + row.getData().id + " Clicked!!!!");
     // });
 
-    new Tabulator("#roleGrid", {
+    new Tabulator("#grid1", {
         data:tabledata, //assign data to table
         layout:"fitColumns", //fit columns to width of table (optional)
+
+        pagination:"local", // 공통코드는 local 로 해도 될 듯.
+        paginationSize:5,
+        paginationSizeSelector:[5, 10, 20],
+        movableColumns:true,
+        paginationCounter:"rows",
 
         columns:[ //Define Table Columns
             {title:"Name", field:"name", width:150},

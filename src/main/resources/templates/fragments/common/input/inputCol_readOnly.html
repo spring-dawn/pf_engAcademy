@@ -1,0 +1,26 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="submit(type, size, label, name, value, plaintext, hidden)">
+<!-- 
+    modal 전용 grid input. col 단위 구성
+    이미 값이 있고, 사용자가 바꿀 수 없는 경우
+  -->
+
+    <div class="col" th:classappend="${size != '' ? 'col-' + size : ''}" th:hidden="${hidden}">
+        <!-- label -->
+        <div class="labelBox">
+            <label th:for="${name}" th:text="${label}">
+                라벨명
+            </label>
+        </div>
+
+        <!-- input field -->
+        <input class="form-control-sm" 
+            th:classappend="${plaintext == true ? 'form-control-plaintext' : 'form-control' }"
+            th:type="${type}" 
+            th:id="${name}" 
+            th:name="${name}"
+            th:value="${value}"
+            th:hidden="${hidden}"
+            >
+    </div>
+
+</html>

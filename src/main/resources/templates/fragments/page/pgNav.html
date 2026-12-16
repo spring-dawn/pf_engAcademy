@@ -1,6 +1,6 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="pgNav">
     <!-- page Navigation: 현재 페이지명 혹은 탭 표시 -->
-    <div id="pgNav-container">
+    <div id="pgNav-container" class="p-2">
         <th:block th:each="page : ${pageList}">
             <th:block th:if="${page.menuType == 'BAR'}">
                 <span th:text="${page.menuNm}"></span>

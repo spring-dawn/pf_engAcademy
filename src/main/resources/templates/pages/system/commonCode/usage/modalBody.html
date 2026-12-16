@@ -1,0 +1,39 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="contents(formId)">
+    <div class="modal-body">
+        <form action="" th:id="${formId}" class="container">
+            <!-- 화면 입력 -->
+            <div class="row row-cols-2 g-2 gx-3">
+                <div class="col" th:replace="~{fragments/common/input/inputCol :: submit(
+                    type='text', size='', label='메뉴ID', name='menuId', placeholder='', required=true, readOnly=true, hidden=true
+                    )}" >
+                </div>
+
+                <div class="col" th:replace="~{fragments/common/input/inputCol_readOnly :: submit(
+                    type='text', size='', label='화면명', name='menuNm', value='지정된 화면1', plaintext=true, hidden=false
+                    )}" >
+                </div>
+                
+
+                <div class="col" th:replace="~{fragments/common/input/inputCol :: submit(
+                    type='text', size='', label='호출키', name='callKey', placeholder='30자 이내 영문', required=true, readOnly=false, hidden=false
+                    )}" >
+                </div>
+                
+                <div class="col-12"
+                  th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='12', label='비고', name='rmrk', placeholder='', required=false, readOnly=false, hidden=false)}">
+                </div>
+            </div>
+
+            <!-- 연결할 공통코드 묶음 검색, 선택 -->
+            <div class="row">
+                <!-- 검색창 추가? -->
+                <div class="text-center">공통코드 그룹</div>
+                <div id="myGrid"></div>
+            </div>
+        </form>
+    </div>
+
+
+    <!-- 푸터 -->
+    <div th:replace="~{fragments/common/modal/footer :: footer(${formId})}"></div>
+</html>

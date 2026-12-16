@@ -1,6 +1,11 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="contents(formId)">
     <div class="modal-body">
         <form action="" th:id="${formId}" class="container">
+            <!-- TODO: code or menu 등 추가 공간이 필요하면 row 추가 -->
+            <!-- <div class="row">
+                <div th:replace="~{pages/system/commonCode/list/searchBar}"></div>
+            </div> -->
+            
             <div class="row row-cols-2 g-2 gx-3">
                 <div
                     th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='', label='코드', id='cmnCd', name='cmnCd', placeholder='영문 20자 이하', required=true, readOnly=false, hidden=false)}">
@@ -12,13 +17,13 @@
 
                 <th:block th:with="rootMap=${ {'해당없음': '', '예시1': '1', '예시2': '1'} }">
                     <div
-                        th:replace="~{fragments/common/input/selectCol :: submit(label='Lv1', size='',  name='parentId', options=${rootMap})}">
+                        th:replace="~{fragments/common/input/selectCol :: submit(label='대분류', size='',  name='parentId1', options=${rootMap})}">
                     </div>
                 </th:block>
 
                 <th:block th:with="middleMap=${ {'해당없음': '', '예시1': '1', '예시2': '1'} }">
                     <div
-                        th:replace="~{fragments/common/input/selectCol :: submit(label='Lv2', size='',  name='parentId', options=${middleMap})}">
+                        th:replace="~{fragments/common/input/selectCol :: submit(label='중분류', size='',  name='parentId2', options=${middleMap})}">
                     </div>
                 </th:block>
 
