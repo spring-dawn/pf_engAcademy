@@ -3,7 +3,7 @@
         <form action="" th:id="${formId}" class="container">
             <div class="row row-cols-2 g-2 gx-3">
                 <div
-                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='', label='권한명', id='roleNm', name='roleNm', placeholder='', required=true, readOnly=false, hidden=false)}">
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='', label='권한명', id='roleNm', name='roleNm', value='', placeholder='', required=true)}">
                 </div>
 
                 <th:block th:with="sysYnMap=${ {'선택': 'N', '필수': 'Y'} }">
@@ -13,13 +13,13 @@
                 </th:block>
 
                 <div
-                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='12', label='비고', id='rmrk', name='rmrk', placeholder='상세', required=false, readOnly=false, hidden=false)}">
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='12', label='비고', id='rmrk', name='rmrk', value='', placeholder='상세', required=false)}">
                 </div>
 
                 <!-- TODO: 정렬순서는 어케 다뤄야 할까. -->
-                <div
-                    th:replace="~{fragments/common/input/inputCol :: submit(type='number', size='', label='정렬순서', id='sortSeq', name='sortSeq', placeholder='', required=true, readOnly=false, hidden=true)}">
-                </div>
+                <!-- <div
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='number', size='', label='정렬순서', id='sortSeq', name='sortSeq', value='', placeholder='', required=true)}">
+                </div> -->
             </div>
             
             <!-- 화면 -->

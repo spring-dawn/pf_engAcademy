@@ -8,11 +8,11 @@
             
             <div class="row row-cols-2 g-2 gx-3">
                 <div
-                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='', label='코드', id='cmnCd', name='cmnCd', placeholder='영문 20자 이하', required=true, readOnly=false, hidden=false)}">
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='', label='코드', id='cmnCd', name='cmnCd', value='', placeholder='영문 20자 이하', required=true)}">
                 </div>
 
                 <div
-                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='', label='코드값', id='val', name='val', placeholder='', required=true, readOnly=false, hidden=false)}">
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='', label='코드값', id='val', name='val', value='', placeholder='', required=true)}">
                 </div>
 
                 <th:block th:with="rootMap=${ {'해당없음': '', '예시1': '1', '예시2': '1'} }">
@@ -28,7 +28,7 @@
                 </th:block>
 
                 <div class="col-12"
-                  th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='12', label='비고', name='rmrk', placeholder='', required=false, readOnly=false, hidden=false)}">
+                  th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='12', label='비고', name='rmrk', value='', placeholder='', required=false)}">
                 </div>
             </div>
         </form>

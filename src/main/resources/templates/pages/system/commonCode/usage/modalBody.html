@@ -3,8 +3,8 @@
         <form action="" th:id="${formId}" class="container">
             <!-- 화면 입력 -->
             <div class="row row-cols-2 g-2 gx-3">
-                <div class="col" th:replace="~{fragments/common/input/inputCol :: submit(
-                    type='text', size='', label='메뉴ID', name='menuId', placeholder='', required=true, readOnly=true, hidden=true
+                <div class="col" th:replace="~{fragments/common/input/inputCol_readOnly :: submit(
+                    type='text', size='', label='메뉴ID', name='menuId', value='1', plaintext=false, hidden=true
                     )}" >
                 </div>
 
@@ -15,12 +15,12 @@
                 
 
                 <div class="col" th:replace="~{fragments/common/input/inputCol :: submit(
-                    type='text', size='', label='호출키', name='callKey', placeholder='30자 이내 영문', required=true, readOnly=false, hidden=false
+                    type='text', size='', label='호출키', name='callKey', value='', placeholder='30자 이내 영문', required=true
                     )}" >
                 </div>
                 
                 <div class="col-12"
-                  th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='12', label='비고', name='rmrk', placeholder='', required=false, readOnly=false, hidden=false)}">
+                  th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='12', label='비고', name='rmrk', value='', placeholder='', required=false)}">
                 </div>
             </div>
 
