@@ -1,0 +1,8 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="btnArea">
+    <div id="btnArea-container">
+        <div th:replace="~{fragments/common/btn/modal :: btn-mo('button', 'btn-primary', '등록', '')}"></div>
+        <!-- <div th:replace="~{fragments/common/btn/sub :: btn-sub('btn-primary', '등록', 'write')}"></div> -->
+    </div>
+
+    <!-- <div th:replace="~{fragments/common/modal/layout :: mo-layout(modalId='scoreModal', size='lg', title='성적관리', contents=~{pages/student/score/modalBody :: contents(formId='scoreForm')} )}"></div> -->
+</html>

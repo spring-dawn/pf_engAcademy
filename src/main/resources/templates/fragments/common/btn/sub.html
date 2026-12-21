@@ -1,0 +1,3 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="btn-sub(subClass, text, path)">
+    <a class="btn" th:classappend="${subClass}" th:href="@{|${pageUri}/${path}|}" th:text="${text}"></a>
+</html>

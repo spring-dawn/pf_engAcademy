@@ -1,0 +1,25 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="searchBar">
+    <div id="searchBar-container">
+        <form method="post" id="searchBar-form">
+
+            <!-- 검색어 입력 조각 구성 -->
+            <div id="inputBox" class="flex-shrink-0">
+                <!-- <th:block th:with="examTypeMap=${ {'전체': '', '예시1':'1', '예시2':'2'} }">
+                    <div
+                        th:replace="~{fragments/common/input/selectSear :: sear(label='시험분류', id='searExamType', name='examType', options=${examTypeMap})}">
+                    </div>
+                </th:block> -->
+
+                <div th:replace="~{fragments/common/input/inputSear :: sear(type='date', label='시작일자', id='searStartDt', name='startDt', placeholder='')}" ></div>
+                <div th:replace="~{fragments/common/input/inputSear :: sear(type='date', label='종료일자', id='searEndDt', name='endDt', placeholder='')}" ></div>
+                
+            </div>
+
+            <!-- 검색 버튼 -->
+            <div id="btnBox">
+                <div th:replace="~{fragments/common/btn/search :: btn-sf('button', 'btn-secondary', '조회', '')}"></div>
+                <div th:replace="~{fragments/common/btn/search :: btn-sf('button', 'btn-excel', 'Excel', '')}"></div>
+            </div>
+        </form>
+    </div>
+</html>

@@ -1,0 +1,9 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="btnArea">
+    <!-- 버튼 영역. 학생등록 서브페이지로 이동 -->
+    <div id="btnArea-container">
+        <div th:replace="~{fragments/common/btn/modal :: btn-mo('button', 'btn-primary', '등록', 'counselModal')}"></div>
+        <!-- <div th:replace="~{fragments/common/btn/sub :: btn-sub('btn-primary', '등록', 'write')}"></div> -->
+    </div>
+
+    <div th:replace="~{fragments/common/modal/layout :: mo-layout(modalId='counselModal', size='lg', title='상담관리', contents=~{pages/student/counsel/modalBody :: contents(formId='counselForm')} )}"></div>
+</html>

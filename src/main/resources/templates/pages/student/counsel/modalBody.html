@@ -1,0 +1,17 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="contents(formId)">
+    <!-- 모달 body + footer. page 단위로 form 등 커스텀 -->
+    <div class="modal-body">
+        <form action="" th:id="${formId}" class="container">
+            <div class="row row-cols-3 g-2 gx-3">
+                <!-- 상담관리 -->
+                
+
+            </div>
+        </form>
+    </div>
+
+
+    <!-- footer -->
+    <th:block th:replace="~{fragments/common/modal/footer :: footer(${formId})}"></th:block>
+
+</html>

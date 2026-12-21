@@ -59,7 +59,7 @@ public class PageController {
     // 학생목록
     @RequestMapping("/student/list")
     public String studentList(){
-        return "pages/student/list";
+        return "pages/student/list/page";
     }
 
     // 학생목록 서브
@@ -67,6 +67,7 @@ public class PageController {
     public String studentListRead(){
         return "pages/student/list/read";
     }
+
     @RequestMapping("/student/list/write")
     public String studentListWrite(){
         return "pages/student/list/write";
@@ -75,32 +76,32 @@ public class PageController {
     // 성적관리
     @RequestMapping("/student/score")
     public String score(){
-        return "pages/student/list";
+        return "pages/student/score/page";
     }
 
     // 학생 상담내역
     @RequestMapping("/student/counsel")
     public String counsel(){
-        return "pages/student/counsel";
+        return "pages/student/counsel/page";
     }
 
     // ===================== 학원: 학급 ============================
     // 목록
     @RequestMapping("/classroom/list")
     public String classroom(){
-        return "pages/classroom/list";
+        return "pages/classroom/list/page";
     }
 
     // 학급별 수업배치
     @RequestMapping("/classroom/course")
     public String course(){
-        return "pages/classroom/course";
+        return "pages/classroom/course/page";
     }
 
     // 학급별 시간표관리
     @RequestMapping("/classroom/timetable")
     public String timetable(){
-        return "pages/classroom/timetable";
+        return "pages/classroom/timetable/page";
     }
 
     @RequestMapping("/classroom/timetable/read")
@@ -119,13 +120,13 @@ public class PageController {
     // 공지사항 TODO: sub 화면 2개 더 만들려고 했지만 좀 과한 것 같기도?
     @RequestMapping("/operation/notice")
     public String notice(){
-        return "pages/operation/notice";
+        return "pages/operation/notice/page";
     }
 
     // 회의록
     @RequestMapping("/operation/meetingLog")
     public String meetingLog(){
-        return "pages/operation/meetingLog";
+        return "pages/operation/meetingLog/page";
     }
 
 
@@ -134,12 +135,12 @@ public class PageController {
     // 문자발송
     @RequestMapping("/sms")
     public String sms(){
-        return "pages/sms";
+        return "pages/sms/page";
     }
 
     // 통계시각화
     @RequestMapping("/statics")
     public String statics(){
-        return "pages/statics";
+        return "pages/statics/page";
     }
 }

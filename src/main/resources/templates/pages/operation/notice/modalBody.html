@@ -1,0 +1,24 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="contents(formId)">
+    <!-- 모달 body + footer. page 단위로 form 등 커스텀 -->
+    <div class="modal-body">
+        <form action="" th:id="${formId}" class="container">
+            <div class="row row-cols-2 g-2 gx-3">
+                <th:block th:with="mainYnMap=${ {'일반': 'N', '메인':'Y'} }">
+                    <div 
+                        th:replace="~{fragments/common/input/selectCol :: submit(label='메인여부', size='', name='mainYn', options=${mainYnMap})}">
+                    </div>
+                </th:block>
+
+                <div th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='12', label='제목', name='title', value='', placeholder='', required=true)}"></div>
+                <div th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='12', label='내용', name='contents', value='', placeholder='', required=true)}"></div>
+                <div th:replace="~{fragments/common/input/inputCol :: submit(type='file', size='', label='첨부파일', name='attach', value='', placeholder='', required=false)}"></div>
+
+            </div>
+        </form>
+    </div>
+
+
+    <!-- footer -->
+    <th:block th:replace="~{fragments/common/modal/footer :: footer(${formId})}"></th:block>
+
+</html>
