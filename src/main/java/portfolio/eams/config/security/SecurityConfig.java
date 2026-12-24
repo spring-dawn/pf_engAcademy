@@ -52,6 +52,7 @@ public class SecurityConfig {
                                 "/v3/api-docs/**",
 
                                 // 정적 자원
+//                                "/static/**",
                                 "/css/**",
                                 "/js/**",
                                 "/img/**",
