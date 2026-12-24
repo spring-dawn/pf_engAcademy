@@ -5,12 +5,19 @@
     <!-- 페이지 조각명을 main 으로 명명해서 레이아웃과 맞춰준다 -->
     <th:block layout:fragment="main">
         <div th:replace="~{fragments/page/pgNav :: pgNav}"></div>
-        <!-- <div th:replace="~{pages/classroom/list/searchBar}"></div> -->
-        <!-- <div th:replace="~{pages/classroom/list/btnArea}"></div> -->
+        <!-- <div th:replace="~{pages/classroom/course/searchBar}"></div> -->
+        <div th:replace="~{pages/classroom/list/searchBar}"></div>
+        <div th:replace="~{pages/classroom/course/btnArea}"></div>
 
         <div class="contents-container">
             <div class="container-fluid gridBox">
-                <div id="myGrid" class="grid-tbltr"></div>
+                <h4>학급 목록</h4>
+                <div id="grid1" class="grid-tbltr">gridSample</div>
+            </div>
+
+            <div class="container-fluid gridBox">
+                <h4>학급별 수업 목록</h4>
+                <div id="grid2" class="grid-tbltr">gridSample</div>
             </div>
         </div>
 

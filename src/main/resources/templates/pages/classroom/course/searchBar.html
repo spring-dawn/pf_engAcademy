@@ -1,0 +1,34 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="searchBar">
+    <div id="searchBar-container">
+        <form method="post" id="searchBar-form">
+
+            <!-- 검색어 입력 조각 구성 -->
+            <div id="inputBox" class="flex-shrink-0 p-2">
+                <th:block th:with="useYnMap=${ {'전체': '', '사용중': 'Y', '미사용': 'N'} }">
+                    <div th:replace="~{fragments/common/input/selectSear :: sear(label='운영여부', id='searUseYn', name='useYn', options=${useYnMap})}"></div>
+
+                    <div th:replace="~{fragments/common/input/selectSear :: sear(label='원어민유무', id='searNtvYn', name='NtvYn', options=${useYnMap})}"></div>
+                </th:block>
+                
+                <th:block th:with="preYnMap=${ {'전체': '', '선행학습': 'Y', '일반': 'N'} }">
+                    <div th:replace="~{fragments/common/input/selectSear :: sear(label='선행여부', id='searPreYn', name='preYn', options=${preYnMap})}"></div>
+                </th:block>
+
+                <th:block th:with="allInOneYnMap=${ {'전체': '', '종합반': 'Y', '단과반': 'N'} }">
+                    <div th:replace="~{fragments/common/input/selectSear :: sear(label='학급분류', id='searAllInOneYn', name='allInOneYn', options=${allInOneYnMap})}"></div>
+                </th:block>
+
+                <th:block th:with="courseLvMap=${ {'전체': '', '고급': '3', '중급': '2', '초급': '1'} }">
+                    <div th:replace="~{fragments/common/input/selectSear :: sear(label='강의난이도', id='searCourseLv', name='courseLv', options=${courseLvMap})}"></div>
+                </th:block>
+
+                <!-- 기타등등 -->
+            </div>
+
+            <!-- 검색 버튼 -->
+            <div id="btnBox">
+                <th:block th:replace="~{fragments/common/btn/search :: btn-sf('button', 'btn-secondary', '조회', '')}"></th:block>
+            </div>
+        </form>
+    </div>
+</html>

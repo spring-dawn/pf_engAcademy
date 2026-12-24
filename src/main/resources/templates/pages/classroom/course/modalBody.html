@@ -1,0 +1,54 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="contents(formId)">
+<!-- 모달 body + footer. page 단위로 form 등 커스텀 -->
+    <div class="modal-body">
+        <form action="" th:id="${formId}" class="container">
+            <div class="row row-cols-2 g-2 gx-3">
+                 <div
+                    th:replace="~{fragments/common/input/inputCol_readOnly :: submit(type='text', size='12', label='학급id', name='clsrmId', value='clsrmId', plaintext=true, hidden=true)}">
+                </div>
+                 <div
+                    th:replace="~{fragments/common/input/inputCol_readOnly :: submit(type='text', size='12', label='학급명', name='clsrmNm', value='지정학급 예시1', plaintext=true, hidden=false)}">
+                </div>
+
+                <th:block th:with="subjectMap=${ {'국어': '1', '수학': '2', '영어': '3'} }">
+                    <div 
+                        th:replace="~{fragments/common/input/selectCol :: submit(label='수업과목', size='', name='subject', options=${subjectMap})}">
+                    </div>
+                </th:block>
+
+                <th:block th:with="subjectDtlMap=${ {'예시1': '1', '예시2': '2', '예시3': '3'} }">
+                    <div 
+                        th:replace="~{fragments/common/input/selectCol :: submit(label='수업내용', size='', name='subjectDtl', options=${subjectDtlMap})}">
+                    </div>
+                
+                    <div 
+                        th:replace="~{fragments/common/input/selectCol :: submit(label='수업방식', size='', name='courseMtd', options=${subjectDtlMap})}">
+                    </div>
+                </th:block>
+
+                <th:block th:with="reqYnMap=${ {'필수': 'Y', '선택':'N'} }">
+                    <div
+                        th:replace="~{fragments/common/input/selectCol :: submit(label='필수수강',  size='', name='reqYn', options=${reqYnMap})}">
+                    </div>
+
+                     <div
+                        th:replace="~{fragments/common/input/selectCol :: submit(label='시험유무',  size='', name='examYn', options=${reqYnMap})}">
+                    </div>
+                </th:block>
+                 
+                <div
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='12', label='준비물', name='textbook', value='', placeholder='교재 정보 등', required=false)}">
+                </div>
+
+                <div
+                    th:replace="~{fragments/common/input/inputCol :: submit(type='text', size='12', label='비고', name='memo', value='', placeholder='250자 메모', required=false)}">
+                </div>
+            </div>
+        </form>
+    </div>
+
+
+    <!-- footer -->
+    <th:block th:replace="~{fragments/common/modal/footer :: footer(${formId})}"></th:block>
+
+</html>
