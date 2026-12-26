@@ -23,6 +23,7 @@ body, * {
     "sideBar header header" 
     "sideBar main main" 
     "sideBar main main" 
+    ;
 }
 
 #sideBar{
@@ -53,10 +54,22 @@ body, * {
     height: 100px;
 }
 #sideBar #stateBox{
-    flex: 2;
+    /* flex: 1; */
+    height: 150px;
+    display: flex;
+    flex-direction: column;
 }
+
+/* 접속자 상태 */
+#stateBox div{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
 #sideBar #menuBox{
-    flex: 7;
+    /* flex: 7; */
+    flex: 1;
 }
 
 
@@ -180,8 +193,6 @@ main .contents-container.col{flex-direction: column;}
 .gridBox .grid-tbltr{
     flex: 1;
 }
-
-
 
 
 
